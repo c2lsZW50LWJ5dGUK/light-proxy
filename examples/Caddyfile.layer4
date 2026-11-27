@@ -1,0 +1,30 @@
+# Recommended: Caddy with caddy-l4 module forwards matching SNI directly to light-proxy TLS listener.
+{
+    layer4 {
+        :443 {
+            @lp tls sni proxy.example.com
+            route @lp {
+                proxy 127.0.0.1:18080
+            }
+            route {
+                proxy {
+                    upstream 127.0.0.1:444
+                    proxy_protocol v2
+                }
+            }
+        }
+    }
+
+    servers :444 {
+        listener_wrappers {
+            proxy_protocol {
+                allow 127.0.0.1/32
+            }
+            tls
+        }
+    }
+}
+
+other.example.com:444 {
+    respond "ok" 200
+}

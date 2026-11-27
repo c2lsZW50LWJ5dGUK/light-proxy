@@ -1,0 +1,13 @@
+{
+  "listen": "127.0.0.1:18080",
+  "path": "/api/v1/sync",
+  "cookie_name": "sid",
+  "psks": [
+    "<REPLACE_WITH_GEN_PSK_OUTPUT>"
+  ],
+  "fallback": "/var/www/html",
+  "ip_version": "ipv4-prefer",
+  "allow_private": false,
+  "dial_timeout_sec": 10,
+  "udp_idle_sec": 120
+}

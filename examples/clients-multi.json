@@ -1,0 +1,32 @@
+[
+  {
+    "name": "node-a",
+    "listen": "127.0.0.1:10808",
+    "server": "a.example.com:443",
+    "sni": "a.example.com",
+    "ip_version": "ipv4-prefer",
+    "path": "/api/v1/sync",
+    "cookie_name": "sid",
+    "psk": "<REPLACE_WITH_NODE_A_PSK>",
+    "pool_size": 4,
+    "rotate_min_sec": 300,
+    "rotate_max_sec": 900,
+    "rotate_max_mb": 512,
+    "udp_idle_sec": 120
+  },
+  {
+    "name": "node-b",
+    "listen": "127.0.0.1:10809",
+    "server": "b.example.com:443",
+    "sni": "b.example.com",
+    "ip_version": "ipv6-prefer",
+    "path": "/api/v1/sync",
+    "cookie_name": "sid",
+    "psk": "<REPLACE_WITH_NODE_B_PSK>",
+    "pool_size": 4,
+    "rotate_min_sec": 300,
+    "rotate_max_sec": 900,
+    "rotate_max_mb": 512,
+    "udp_idle_sec": 120
+  }
+]
